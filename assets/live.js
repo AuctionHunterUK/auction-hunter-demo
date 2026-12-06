@@ -9,6 +9,11 @@
     const shell=el('article','card-shell');shell.dataset.id=lot.id;
     const a=el('a','card');a.href='../finds/?lot='+encodeURIComponent(lot.id);a.setAttribute('aria-label',`View ${lot.title} in Lots`);
     const image=el('div','card-img'),img=el('img','');img.src=lot.image;img.alt=lot.title;img.width=400;img.height=400;img.loading='lazy';image.append(img);
+    const tip=el('span','lot-link-tip','In an Easy Live partnership, clicking would open this exact lot on Easy Live Auction. This demo lot is fictional.');
+    tip.id='live-lot-link-tip-'+lot.id;tip.setAttribute('role','tooltip');image.append(tip);
+    a.setAttribute('aria-describedby',tip.id);
+    const resetTip=()=>a.classList.remove('lot-link-tip-dismissed');
+    a.addEventListener('mouseleave',resetTip);a.addEventListener('blur',resetTip);
     const position=el('div','live-position');position.append(el('span','live-number'),el('span','live-unit'));
     const state=el('div','live-state');
     const body=el('div','card-body');body.append(el('p','title',lot.title),el('p','house-line',lot.house));
@@ -81,6 +86,11 @@
   qs('sim-end').addEventListener('click',()=>api.mode('ended'));
   qs('sim-disconnect').addEventListener('click',()=>api.mode(api.read().mode==='disconnected'?'paused':'disconnected'));
   qs('example-lots').addEventListener('click',()=>api.examples());qs('empty-examples').addEventListener('click',()=>api.examples());
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape')grid.querySelectorAll('.card').forEach(card=>{
+      if(card.matches(':hover, :focus-visible'))card.classList.add('lot-link-tip-dismissed');
+    });
+  });
   render();
   // Reuse the existing Lots tile configuration; do not introduce a new credential.
   window.auctionSavvyLeafletReady.then(async ready=>{
