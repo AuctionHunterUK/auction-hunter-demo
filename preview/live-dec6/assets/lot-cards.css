@@ -1,0 +1,856 @@
+/* Existing Lots styles, generated for reuse by Live. */
+
+    :root {
+      /* Shared design tokens — extracted from AuctionSavvy (/houses) */
+      --bg: #f9fafb;
+      --panel: #ffffff;
+      --ink: #1a1a18;
+      --muted: #6b7280;
+      --accent: #3a5c3b;      /* AH --pine */
+      --accent-soft: #e9ece9;
+      --line: #ecedf0;        /* AH --line */
+      --chip-bg: #f3f4f6;     /* AH .chip base */
+      --chip-ink: #4b5563;
+      --local-bg: #f1f5f1;
+      --local-border: #3a5c3b;
+      --later-bg: #f6f5f2;
+      --later-border: #a8a196;
+      --shadow: 0 1px 3px rgba(20,30,40,0.05), 0 4px 12px rgba(20,30,40,0.05);
+      --shadow-hover: 0 4px 10px rgba(20,30,40,0.09), 0 10px 28px rgba(20,30,40,0.10);
+      --radius: 10px;
+      --new-bg: #3a5c3b;
+      --highlight: #4b6b8a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); height: 100%; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── SHARED HEADER CONTRACT (keep in sync with houses/index.html) ── */
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 24px;
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+    /* Two balanced desktop rows: brand/search/toggle above, tagline/tools/links below. */
+    header .tagline { flex: 0 1 480px; min-width: 0; font-size: .78rem; color: #6b7280; margin: 0; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .headtop { display: grid; grid-template-columns: max-content minmax(0, 520px) minmax(0, 1fr) max-content; align-items: center; column-gap: 12px; min-height: 44px; }
+    .hrow2 { min-height: 26px; display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: center; column-gap: 12px; }
+    .header-page-tools { min-width: 0; display: flex; align-items: center; gap: 8px 12px; flex-wrap: nowrap; }
+    .header-utility-nav { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .header-utility-nav a { font-size: .72rem; color: var(--muted); text-decoration: none; }
+    @media (hover: hover) and (pointer: fine) { .header-utility-nav a:hover { color: var(--accent); } }
+    .term-tag {
+      font-size: 0.74rem; color: var(--accent); font-weight: 600;
+      background: var(--accent-soft); border: 1px solid var(--accent);
+      padding: 5px 12px; border-radius: 20px; white-space: nowrap;
+    }
+    .term-tag .term-soon { color: var(--muted); font-weight: 400; }
+    @media (max-width: 700px) { .term-tag .term-soon { display: none; } }
+    header nav.jump { flex-basis: auto; margin: 0; padding: 0; }
+    .brand { display: flex; align-items: center; }
+    .demo-tag { font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+    .brand h1 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; color: #111827; white-space: nowrap; }
+    .meta { font-size: 0.78rem; color: var(--muted); margin-left: auto; }
+    .meta strong { color: var(--ink); }
+    .search-box {
+      position: relative;
+    }
+    .search-box-spacer { height: 35px; visibility: hidden; pointer-events: none; }
+    .search-box input {
+      width: 100%;
+      padding: 8px 36px 8px 12px;
+      border: 1px solid var(--accent-soft);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box .clear-btn {
+      display: none;
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      background: var(--accent-soft); border: none;
+      font-size: 0.7rem; cursor: pointer;
+      width: 20px; height: 20px; border-radius: 50%;
+      align-items: center; justify-content: center; color: var(--muted);
+    }
+    .search-box.has-text .clear-btn { display: flex; }
+    .search-results { font-size: 0.78rem; color: var(--muted); }
+    .featured-searches {
+      position: relative;
+      display: block;
+      justify-self: start;
+    }
+    .featured-searches-trigger {
+      appearance: none;
+      border: 0;
+      border-bottom: 1px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      padding: 5px 1px 4px;
+      font: inherit;
+      font-size: .72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .featured-searches-count {
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 3px;
+    }
+    .featured-searches-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 1700;
+      width: 250px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity .15s ease, transform .15s ease, visibility .15s;
+    }
+    .featured-searches.open .featured-searches-popover,
+    .featured-searches:hover .featured-searches-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .featured-searches-popover strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: .92rem;
+      line-height: 1.25;
+    }
+    .featured-searches-popover ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .featured-searches-popover li {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 600;
+    }
+    .featured-searches-popover p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.4;
+    }
+    /* Shared app nav (Houses ↔ Finds) — mirrors AH .tbtn pill style */
+    /* Segmented page toggle: one control, split in two, so the two-page
+       structure (Houses ↔ Finds) reads instantly and stands apart from links. */
+    .app-nav {
+      display: inline-flex; padding: 3px; gap: 0;
+      background: rgba(58,92,59,.1); border: 1px solid var(--accent);
+      border-radius: 22px;
+      grid-column: 4; justify-self: end;
+    }
+    .app-nav-link {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 700; padding: 7px 18px;
+      border-radius: 18px; border: 0; background: transparent;
+      color: var(--accent); letter-spacing: -0.01em;
+      text-decoration: none; white-space: nowrap; transition: all .18s;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .app-nav-link:hover { color: #fff; background: rgba(58,92,59,.55); }
+    .app-nav-link.on {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 1px 4px rgba(58,92,59,.35);
+    }
+    .app-nav-link.on:hover { background: var(--accent); }
+    nav.jump { display: flex; gap: 16px; flex-wrap: nowrap; white-space: nowrap; flex-shrink: 0; }
+    nav.jump .group-tab {
+      font: inherit;
+      border: 0;
+      cursor: pointer;
+      font-size: 0.7rem;
+      position: relative;
+      padding: 4px 0 6px;
+      background: transparent;
+      border-radius: 0;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    nav.jump .group-tab .jump-count { color: var(--muted); font-size: .9em; font-weight: 400; }
+    /* Desktop mouse hover only darkens flat tab text; it never adds a pill. */
+    @media (hover: hover) and (pointer: fine) {
+      nav.jump .group-tab:hover { color: var(--ink); }
+    }
+    /* Active = the selected lot group. */
+    #cards-area section[hidden] { display: none; }
+    nav.jump .group-tab.active { color: var(--accent); }
+    nav.jump .group-tab.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 2px; background: var(--accent); }
+    nav.jump .wanted-filter-button {
+      appearance: none; border: 0; border-left: 1px solid var(--line);
+      background: transparent; color: var(--accent); cursor: pointer;
+      font: inherit; font-size: .7rem; font-weight: 700;
+      padding: 4px 0 6px 14px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .refined-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .refined-search-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      z-index: 1700;
+      width: 270px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow-hover);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity .15s ease, transform .15s ease, visibility .15s;
+      white-space: normal;
+    }
+    .refined-search.open .refined-search-popover,
+    .refined-search:hover .refined-search-popover {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .refined-search-popover strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: .92rem;
+      line-height: 1.25;
+    }
+    .refined-search-popover ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .refined-search-popover li {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 600;
+    }
+    .refined-search-popover p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: .7rem;
+      line-height: 1.4;
+    }
+    .refined-search-popover a {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    nav.jump .wanted-filter-button .jump-count { color: var(--muted); font-size: .9em; font-weight: 400; }
+    .refined-switch {
+      position: relative;
+      display: inline-block;
+      width: 20px;
+      height: 34px;
+      flex: 0 0 20px;
+      border: 1px solid #aeb5ae;
+      border-radius: 999px;
+      background: #dfe2df;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.08);
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .refined-switch-knob {
+      position: absolute;
+      left: 3px;
+      bottom: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,.28);
+      transition: transform .18s ease;
+    }
+    .refined-switch-state {
+      min-width: 19px;
+      color: var(--muted);
+      font-size: .66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .03em;
+    }
+    nav.jump .wanted-filter-button.active { color: var(--accent); background: transparent; }
+    nav.jump .wanted-filter-button.active .jump-count { color: var(--accent); }
+    nav.jump .wanted-filter-button.active .refined-switch { background: var(--accent); border-color: var(--accent); }
+    nav.jump .wanted-filter-button.active .refined-switch-knob { transform: translateY(-14px); }
+    nav.jump .wanted-filter-button.active .refined-switch-state { color: var(--accent); }
+    @media (hover: hover) and (pointer: fine) {
+      nav.jump .wanted-filter-button:hover { color: var(--ink); }
+      nav.jump .wanted-filter-button.active:hover { color: var(--accent); background: transparent; }
+    }
+    .new-badge {
+      position: absolute; top: 10px; left: 10px;
+      background: var(--new-bg); color: #fff;
+      font-size: 0.65rem; font-weight: 800;
+      padding: 4px 8px; border-radius: 4px;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    #main-layout {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+    #map-panel {
+      width: 320px;
+      min-width: 320px;
+      position: relative;
+      border-right: 1px solid var(--accent-soft);
+      flex-shrink: 0;
+    }
+    #map-panel #map { width: 100%; height: 100%; }
+    #map-panel .map-label {
+      position: absolute;
+      top: 8px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 5px 14px;
+      border-radius: 8px;
+      pointer-events: none;
+      white-space: nowrap;
+      text-align: center;
+    }
+    .lot-map-card {
+      position: absolute;
+      z-index: 750;
+      display: none;
+      width: 238px;
+      pointer-events: none;
+      box-sizing: border-box;
+      background: rgba(255,255,255,.97);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
+      border-radius: 9px;
+      box-shadow: 0 5px 18px rgba(30,40,32,.18);
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.35;
+    }
+    .lot-map-card.visible { display: block; }
+    .lot-map-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: .88rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .lot-map-card-address {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: .68rem;
+      overflow-wrap: anywhere;
+    }
+    .lot-map-card-sale {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--line);
+      color: var(--accent);
+      font-size: .69rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    #cards-area {
+      min-width: 0;
+      background: #f2f2f2;
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 24px 40px;
+    }
+    .wanted-filter-summary {
+      display: none; max-width: 1400px; margin: 24px auto -12px;
+      align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 16px; border: 1px solid #d5e1d5;
+      border-left: 4px solid var(--accent); border-radius: 8px;
+      background: #f3f7f3; color: #314d32; font-size: .78rem;
+    }
+    .wanted-filter-summary.visible { display: flex; }
+    .wanted-filter-summary strong { color: var(--accent); }
+    .wanted-filter-summary-actions { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .wanted-filter-summary a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    .wanted-filter-summary button { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; }
+    #cards-area section {
+      max-width: none;
+      margin: 36px auto 0;
+      padding: 0;
+    }
+    #cards-area section.local-section,
+    #cards-area section.today-section,
+    #cards-area section.later-section {
+      background: #f2f2f2;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      padding: 28px 24px 32px;
+      border-radius: 0;
+      margin: 36px 0 0;
+    }
+    /* Sticky per-section headers: as the user scrolls through a section it
+       stays pinned just under the main header, so which group (Local/Today/
+       Later) they're browsing is always visible. #cards-area is the scroll
+       container, so top:0 here means "flush against the app header." */
+    #cards-area section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 10px 0;
+      margin: 0 -24px 8px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    #cards-area section h2 { background: #f2f2f2; }
+    #cards-area section h2 .count {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    #cards-area section h2 .progress {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--muted);
+      font-family: 'DM Sans', sans-serif;
+      float: right;
+    }
+    #back-to-top {
+      position: fixed; left: 16px; bottom: 16px; z-index: 1400;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 999px;
+      width: 44px; height: 44px;
+      font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(40,30,15,0.28);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    #back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    /* CSS Grid (not multicolumn masonry) so every card sits in a clean,
+       aligned row and all cards are the same height. */
+    .masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    @media (max-width: 1000px) { .masonry { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .masonry { grid-template-columns: 1fr; } }
+    .card-shell { position: relative; min-width: 0; height: 100%; }
+    .card {
+      display: flex; flex-direction: column; width: 100%;
+      background: var(--panel);
+      border-radius: 0;
+      overflow: hidden;
+      text-decoration: none; color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .card-img { position: relative; width: 100%; line-height: 0; background: var(--accent-soft); }
+    .lot-link-tip {
+      position: absolute; top: 32px; left: 8px; right: 8px; z-index: 5;
+      max-width: 310px; margin: 0 auto; padding: 9px 11px;
+      border-radius: 6px; background: #273b2a; color: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.24);
+      font-size: .875rem; line-height: 1.35;
+      visibility: hidden; pointer-events: none;
+    }
+    @media (hover: hover) {
+      .card:not(.lot-link-tip-dismissed):hover .lot-link-tip { visibility: visible; }
+    }
+    .card:not(.lot-link-tip-dismissed):focus-visible .lot-link-tip,
+    .card.lot-link-tip-open .lot-link-tip { visibility: visible; }
+    .card-img::before {
+      content: "Loading image…";
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: .72rem; line-height: 1.35;
+      background: linear-gradient(145deg, #f2f5f2, #e7ece7);
+      opacity: 0; transition: opacity .15s ease;
+      pointer-events: none;
+    }
+    .card-img.image-pending::before { opacity: 1; }
+    /* Uniform SQUARE image crop for a tidy catalogue look. height:auto is
+       essential — the <img> tags carry a height="300" HTML attribute that
+       otherwise overrides aspect-ratio, making cards render at different
+       shapes depending on their column width (3-col local vs 4-col later). */
+    .card-img img {
+      position: relative; z-index: 1;
+      width: 100%; height: auto; aspect-ratio: 1/1;
+      object-fit: cover; display: block;
+      opacity: 1; transition: opacity .15s ease;
+    }
+    .card-img.image-pending img { opacity: 0; }
+    .no-img {
+      aspect-ratio: 1/1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      padding: 24px; text-align: center; line-height: 1.35;
+      color: var(--muted);
+      background: linear-gradient(145deg, #f2f5f2, #e7ece7);
+    }
+    .no-img-icon {
+      width: 42px; height: 42px; display: inline-flex;
+      align-items: center; justify-content: center;
+      border: 1px solid #bdc8bd; border-radius: 50%;
+      color: var(--accent); font-size: 1.25rem; line-height: 1;
+      background: rgba(255,255,255,.65);
+    }
+    .no-img strong {
+      color: var(--ink); font-size: .82rem; font-weight: 600;
+    }
+    .no-img span:last-child {
+      max-width: 190px; font-size: .7rem;
+    }
+    .card-body { padding: 12px 14px 14px; }
+    .card-body .title {
+      font-size: 0.82rem; font-weight: 600;
+      line-height: 1.4; margin-bottom: 6px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden;
+      /* Reserve exactly 3 lines so every card body is the same height,
+         keeping grid rows perfectly aligned regardless of title length. */
+      height: calc(3 * 1.4em);
+    }
+    .lot-title-text { display: inline; }
+    .wanted-match-badge {
+      display: inline-flex; max-width: 100%; margin: 0 0 7px;
+      padding: 4px 8px; border-radius: 999px;
+      background: #edf4ed; color: var(--accent);
+      font-size: .63rem; font-weight: 700; line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lot-preview-trigger {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+      cursor: pointer;
+    }
+    .lot-preview-trigger:focus-visible {
+      width: auto; height: auto; margin: 0; padding: 3px 7px; clip: auto; overflow: visible;
+      right: 8px; top: 8px; z-index: 3; border: 1px solid var(--accent);
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      font-size: .66rem; font-weight: 700;
+    }
+    .lot-reminder-trigger {
+      position: absolute; top: 8px; right: 8px; z-index: 4;
+      display: flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; padding: 0;
+      border: 1px solid #bdbdbd; border-radius: 50%;
+      background: #fff; color: #111;
+      font: 400 1rem/1 'DM Sans', sans-serif;
+      cursor: pointer; box-shadow: 0 2px 7px rgba(20,30,40,.12);
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lot-reminder-trigger:hover,
+    .lot-reminder-trigger:focus-visible {
+      background: #fff; border-color: #111; transform: translateY(-1px);
+      outline: none;
+    }
+    .lot-reminder-popup {
+      position: fixed; z-index: 1650; display: none;
+      width: min(300px, calc(100vw - 28px));
+      background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+      border-radius: var(--radius); box-shadow: var(--shadow-hover);
+      padding: 13px 15px; color: var(--ink); font-size: .74rem; line-height: 1.45;
+    }
+    .lot-reminder-popup.visible { display: block; }
+    .lot-reminder-popup-title {
+      padding-right: 24px; font-family: 'Playfair Display', serif;
+      font-size: .92rem; font-weight: 700; line-height: 1.3;
+    }
+    .lot-reminder-popup-copy { margin-top: 6px; color: var(--muted); }
+    .lot-reminder-popup-note { margin-top: 8px; color: var(--accent); font-size: .68rem; font-weight: 700; }
+    .lot-reminder-close { display: none; }
+    .lot-preview-popup {
+      position: fixed; z-index: 1600; display: none;
+      width: min(320px, calc(100vw - 28px)); max-height: min(70vh, 420px); overflow: auto;
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow-hover); padding: 14px 16px; font-size: .76rem; line-height: 1.45;
+    }
+    .lot-preview-popup.visible { display: block; }
+    .lot-preview-popup-title { font-family: 'Playfair Display', serif; font-size: .95rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+    .lot-preview-close { display: none; }
+    .lot-preview-planned { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 9px; }
+    .lot-preview-planned-label { color: var(--accent); font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .lot-preview-planned-copy { color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+    @media (hover: none), (pointer: coarse) {
+      .lot-preview-trigger {
+        position: absolute; right: 46px; top: 8px; z-index: 3; display: inline-block;
+        width: auto; height: auto; padding: 3px 7px; margin: 0;
+        overflow: visible; clip: auto; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--accent-soft); color: var(--accent); font-size: .62rem; font-weight: 700;
+      }
+      .lot-preview-popup-title { padding-right: 34px; }
+      .lot-preview-close {
+        position: absolute; top: 7px; right: 7px; display: flex; align-items: center; justify-content: center;
+        width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+        background: transparent; color: var(--muted); font: 400 1.45rem/1 'DM Sans', sans-serif;
+        cursor: pointer; -webkit-tap-highlight-color: transparent;
+      }
+      .lot-preview-close:active { background: var(--accent-soft); color: var(--accent); }
+      .lot-reminder-close {
+        position: absolute; top: 5px; right: 5px; display: flex;
+        align-items: center; justify-content: center;
+        width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%;
+        background: transparent; color: var(--muted); font: 400 1.35rem/1 'DM Sans', sans-serif;
+        cursor: pointer;
+      }
+      .lot-reminder-close:active { background: var(--accent-soft); color: var(--accent); }
+    }
+    .house-line { font-size: 0.74rem; color: var(--muted); line-height: 1.3; }
+    .house {
+      position: relative; cursor: pointer;
+      border-bottom: 1px dotted var(--muted);
+    }
+    .house:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .house.highlighted { color: var(--highlight); border-bottom-color: var(--highlight); }
+    .house.unknown { opacity: 0.7; }
+    @media (hover: hover) and (pointer: fine) {
+      .house[data-house-key]:hover { color: var(--accent); border-bottom-color: var(--accent); }
+      .house-popup {
+        position: fixed; z-index: 1600; display: none; width: min(280px, calc(100vw - 32px));
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow-hover); padding: 12px 14px; pointer-events: none;
+        font-size: 0.76rem; line-height: 1.4;
+      }
+      .house-popup.visible { display: block; }
+      .house-popup-name { font-family: 'Playfair Display', serif; font-size: .93rem; font-weight: 700; line-height: 1.25; }
+      .house-popup-address { color: var(--muted); margin-top: 5px; overflow-wrap: anywhere; }
+      .house-popup-sales { border-top: 1px solid var(--line); margin-top: 9px; padding-top: 8px; }
+      .house-popup-sales-title { color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 5px; }
+      .house-popup-sale { margin-top: 6px; overflow-wrap: anywhere; }
+      .house-popup-sale-date { color: var(--ink); font-weight: 600; }
+      .house-popup-sale-title { color: var(--muted); margin-top: 1px; }
+      .house-popup-empty { color: var(--muted); }
+      .house-popup-hint { color: var(--accent); font-size: .7rem; margin-top: 9px; }
+    }
+    .pc {
+      display: inline-block; margin-left: 4px;
+      background: var(--accent-soft); color: var(--accent);
+      padding: 1px 6px; border-radius: 4px;
+      font-size: 0.65rem; font-weight: 600;
+    }
+    .card-body .meta {
+      display: flex; align-items: center;
+      gap: 10px; margin-top: 6px;
+      font-size: 0.72rem;
+      flex-wrap: nowrap; overflow: hidden; white-space: nowrap;
+    }
+    .lot-number {
+      background: var(--ink); color: var(--panel);
+      padding: 1px 8px; border-radius: 4px;
+      font-weight: 600; font-size: 0.65rem;
+      flex-shrink: 0;
+    }
+    .estimate { font-weight: 600; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .saledate { color: var(--muted); flex-shrink: 0; margin-left: auto; }
+
+    /* ── MAP PIN STYLES ── */
+    .pin-highlighted {
+      width: 16px; height: 16px;
+      background: #1f2a21;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(31,42,33,.55);
+    }
+
+    /* ── MOBILE MAP OVERLAY ── */
+    #map-fab {
+      display: none;
+      position: fixed; right: 16px; bottom: 16px; z-index: 1500;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 13px 20px; font-size: 0.9rem; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(40,30,15,0.28);
+    }
+    #map-close {
+      display: none;
+      position: absolute; right: 12px; top: 12px; z-index: 1600;
+      background: rgba(0,0,0,0.7); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 9px 18px; font-size: 0.85rem; font-weight: 700;
+      font-family: inherit; cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+      /* ── COMPACT MOBILE HEADER ──
+         Header un-sticks (scrolls away with content) and shrinks hard so
+         the lots get the screen. Also kills sideways scroll: nowrap items
+         are allowed to wrap, tab rows become horizontal swipers. */
+      html, body { overflow-x: hidden; }
+      header {
+        position: static;             /* scrolls away — frees the whole screen */
+        padding: 8px 12px;
+      }
+      header .tagline { display: none; }
+      .headtop { grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 10px; min-height: 33px; }
+      .brand h1 { font-size: 0.88rem; }
+      .demo-tag { font-size: .52rem; padding: 2px 7px; }
+      .app-nav { grid-column: auto; justify-self: auto; padding: 2px; }
+      .app-nav-link { font-size: .64rem; padding: 4px 9px; }
+      .featured-searches { display: none; }
+      .refined-search-popover { display: none; }
+      .search-box { min-width: 0; }
+      .search-box-spacer { height: 33px; }
+      .search-box input { font-size: 0.8rem; padding: 7px 32px 7px 10px; }
+      .hrow2 { min-height: 23px; column-gap: 8px; }
+      .header-page-tools { gap: 6px 8px; flex-wrap: wrap; }
+      .header-utility-nav { gap: 6px; }
+      .header-utility-nav a { font-size: .62rem; }
+      .hrow2 { grid-template-columns: 1fr; row-gap: 4px; }
+      .header-utility-nav { grid-row: 1; justify-self: end; }
+      .header-page-tools { grid-row: 2; width: 100%; }
+      .jump { max-width: 100%; }
+      .term-tag { font-size: .6rem; padding: 3px 9px; }
+      nav.jump {
+        margin-left: 0; flex-basis: 100%;
+        flex-wrap: nowrap; overflow-x: auto;   /* one swipeable row */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 5px;                              /* tighter so all three fit */
+      }
+      nav.jump::-webkit-scrollbar { display: none; }
+      nav.jump .group-tab, nav.jump .wanted-filter-button { flex-shrink: 0; font-size: 0.62rem; padding: 5px 4px 6px; }
+      nav.jump .wanted-filter-button { border-left: 1px solid var(--line); padding-left: 9px; }
+      nav.jump .wanted-filter-button.active { padding-left: 9px; }
+
+      #map-panel { display: none; }
+      #cards-area { padding: 0 12px 24px; }
+      .wanted-filter-summary { margin-top: 14px; margin-bottom: -10px; }
+      /* No standalone map on mobile (Ken's call): a cold map with no pin lit
+         answers nothing. Map entrance will be tap-item -> pin (planned). */
+      #map-fab { display: none; }
+      body.map-open #map-panel {
+        display: block;
+        position: fixed; inset: 0; z-index: 1550;
+        width: 100%; min-width: 0; border-right: none;
+      }
+      body.map-open #map-close { display: block; }
+      body.map-open #map-fab { display: none; }
+    }
+
+    /* One spacing rhythm across the desktop map and three-card grid. */
+    @media (min-width: 801px) {
+      #main-layout { padding-left: 18px; gap: 18px; background: #f2f2f2; }
+      #cards-area { padding-left: 0; padding-right: 18px; }
+      #cards-area section.local-section,
+      #cards-area section.today-section,
+      #cards-area section.later-section { border: 0; padding-left: 0; padding-right: 0; }
+      #cards-area section h2 { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+    }
+
+    /* Finds header proposal: search first, then prominent catalogue controls. */
+    @media (min-width: 801px) {
+      header { padding: 0 24px; }
+      .headtop {
+        min-height: 76px;
+        grid-template-columns: max-content minmax(160px, 620px) minmax(0, 1fr) max-content;
+        column-gap: 24px;
+      }
+      .brand h1 { font-size: 1.5rem; }
+      .search-box input { min-height: 44px; border-radius: 2px; border-color: #d6d6d6; font-size: 1rem; padding-left: 14px; }
+      .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .search-box .clear-btn { width: 26px; height: 26px; }
+      .featured-searches-trigger { font-size: .875rem; padding: 10px 0; border-bottom-color: #c6cec6; }
+      .app-nav { border-radius: 22px; padding: 3px; background: rgba(58,92,59,.1); border-color: var(--accent); }
+      .app-nav-link { border-radius: 18px; font-size: .82rem; padding: 7px 18px; }
+      .app-nav-link.on { box-shadow: 0 1px 4px rgba(58,92,59,.35); }
+      .hrow2 { min-height: 64px; grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr); border-top: 1px solid #ececec; column-gap: 28px; }
+      .header-page-tools { grid-column: 2; justify-self: center; display: flex; align-items: center; justify-content: center; gap: 18px; }
+      header .tagline { display: none; }
+      #searchResults { order: 2; font-size: .8125rem; white-space: nowrap; }
+      #searchResults:empty { display: none; }
+      header nav.jump { gap: 12px; min-width: 0; }
+      nav.jump .group-tab { min-height: 48px; font-size: 1rem; font-weight: 600; padding: 10px 14px; color: #555; }
+      nav.jump .group-tab:first-child { padding-left: 0; }
+      nav.jump .group-tab.active { color: var(--accent); }
+      nav.jump .group-tab.active::after { bottom: 0; height: 3px; }
+      nav.jump .group-tab .jump-count,
+      nav.jump .wanted-filter-button .jump-count {
+        display: inline-block; min-width: 26px; padding: 2px 6px; margin-left: 5px;
+        background: #f1f1f1; border-radius: 2px; color: #626262; font-size: .8125rem; font-weight: 500;
+      }
+      nav.jump .group-tab.active .jump-count { background: var(--accent-soft); color: var(--accent); }
+      nav.jump .wanted-filter-button { min-height: 42px; font-size: .9375rem; font-weight: 600; padding: 6px 0 6px 24px; color: #333; }
+      nav.jump .wanted-filter-button.active { padding: 6px 0 6px 24px; color: var(--accent); }
+      nav.jump .wanted-filter-button.active .jump-count { color: var(--accent); background: var(--accent-soft); }
+      .header-utility-nav { grid-column: 3; justify-self: end; gap: 24px; }
+      .header-utility-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; color: #555; }
+      header button:focus-visible, header a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .featured-searches-popover, .refined-search-popover { border-radius: 2px; }
+      .featured-searches-popover p, .refined-search-popover p,
+      .featured-searches-popover li, .refined-search-popover li,
+      .refined-search-popover a { font-size: .8125rem; }
+    }
+    @media (min-width: 801px) and (max-width: 1100px) {
+      .headtop { column-gap: 16px; grid-template-columns: max-content minmax(120px, 1fr) max-content max-content; }
+      .brand h1 { font-size: 1.25rem; }
+      .app-nav-link { padding-left: 14px; padding-right: 14px; }
+      .hrow2 { display: flex; flex-wrap: wrap; column-gap: 20px; }
+      .header-page-tools { flex: 1 1 auto; flex-wrap: wrap; gap: 0 14px; }
+      .header-utility-nav { margin-left: auto; gap: 18px; }
+      nav.jump .group-tab { padding-left: 10px; padding-right: 10px; }
+    }
+
+    /* Edge-to-edge cards on mobile — CHANGE 4 */
+    @media (max-width: 640px) {
+      #cards-area { padding: 0 8px 24px; }
+      #cards-area section {
+        margin: 24px 0 0;
+      }
+      #cards-area section.local-section,
+      #cards-area section.today-section,
+      #cards-area section.later-section {
+        padding: 20px 12px 24px;
+        margin: 24px 0 0;
+      }
+      #cards-area section h2 {
+        margin: 0 -12px 12px;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .masonry { gap: 12px; }
+      .card {
+        margin: 0;
+      }
+    }

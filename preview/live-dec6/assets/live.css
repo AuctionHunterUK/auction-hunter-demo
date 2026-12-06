@@ -1,0 +1,65 @@
+.live-page button, .primary-link {font:600 .875rem/1.4 'DM Sans',sans-serif;min-height:44px;cursor:pointer;border:1px solid #c4cfc4;background:#fff;color:#355b38;padding:8px 12px;border-radius:3px;}
+.live-page button:hover,.primary-link:hover {background:#edf2ed;}
+.live-page :is(a,button,summary):focus-visible {outline:3px solid #204f85;outline-offset:3px;}
+.live-page #cards-area {padding:24px 18px 40px;}
+.live-heading {display:flex;gap:16px;align-items:center;justify-content:space-between;}
+.simulation-label {margin:0 0 6px;color:#6a735e;font-size:.6875rem;letter-spacing:.1em;font-weight:700;}
+.live-heading h1 {font:700 1.8rem/1.2 'Playfair Display',serif;margin:0;}
+#followed-count {font:400 .875rem 'DM Sans',sans-serif;color:#687168;}
+#sim-toggle {background:#355b38;color:white;white-space:nowrap;}
+.live-summary {display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 6px;font-size:.8125rem;color:#596459;}
+#sort-status {font-size:.75rem;}
+#demo-controls {font-size:.875rem;margin:0 0 18px;border-bottom:1px solid #dce0dc;}
+#demo-controls summary {cursor:pointer;min-height:44px;display:flex;align-items:center;color:#355b38;font-weight:600;}
+#demo-controls summary::before {content:'＋';margin-right:8px;}
+#demo-controls[open] summary::before {content:'−';}
+#demo-controls p {line-height:1.55;max-width:75ch;}
+.demo-actions {display:flex;flex-wrap:wrap;gap:8px;}
+#auction-controls {margin-top:12px;display:grid;gap:8px;}
+.auction-control {display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #dce0dc;}
+.live-page .masonry {gap:18px;}
+.live-page .card-shell {height:auto;}
+.live-page .card {height:100%;transform:none;border-top:3px solid transparent;}
+.live-page .card:hover {transform:none;}
+.live-position {display:flex;align-items:baseline;gap:8px;padding:12px 16px 4px;color:#355b38;min-height:65px;}
+.live-number {font:700 2.6rem/1 'DM Sans',sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;}
+.live-unit {font-size:.9375rem;font-weight:500;}
+.live-state {font-size:.75rem;color:#697169;padding:0 16px 12px;min-height:32px;}
+.live-now .live-position {color:#a33a2a;}
+.live-now .live-number {font-size:1.8rem;letter-spacing:-.03em;}
+.live-now .card {border-top:3px solid #b04431;}
+.live-page .card-img {aspect-ratio:1;}
+.live-page .card-body {padding:16px;}
+.live-page .card .title {font-size:.875rem;line-height:1.4;}
+.live-page .card .house-line {font-size:.75rem;line-height:1.4;}
+.live-page .live-passed,.live-page .live-ended {opacity:.7;}
+.live-empty {background:#fff;border:1px solid #e0e4e0;padding:48px 24px;text-align:center;max-width:700px;margin:32px auto;}
+.live-empty h2 {font:700 1.65rem 'Playfair Display',serif;}
+.live-empty p {line-height:1.6;max-width:440px;margin:16px auto;}
+.empty-bell {font-size:3rem;color:#355b38;}
+.primary-link {display:inline-flex;align-items:center;text-decoration:none;background:#355b38;color:#fff;margin-right:8px;}
+.quiet,.live-footnote {font-size:.75rem;color:#73796f;line-height:1.5;}
+.live-footnote {margin:24px 0;}
+[hidden] {display:none!important;}
+#live-map-note {position:absolute;bottom:30px;left:12px;right:12px;background:#fffffff2;padding:12px;z-index:500;font-size:.8125rem;}
+@media(max-width:800px){
+ .live-page .as-header {padding:0 12px;position:static;}
+ .live-page .as-header .as-top {grid-template-columns:1fr auto;gap:4px 8px;}
+ .live-page .as-header .as-middle {display:none;}
+ .live-page .as-header .brand {font-size:1.25rem;}
+ .live-page #cards-area {padding:18px 12px 32px;}
+ .live-heading h1 {font-size:1.5rem;}
+ .live-heading {gap:8px;}
+ .live-heading button {padding:8px;}
+ .live-page .masonry {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .live-page #map-panel {display:none;}
+}
+@media(max-width:600px){.live-page .masonry {grid-template-columns:1fr;}.live-summary {gap:4px;} .live-empty {padding:24px 16px;} }
+@media(prefers-reduced-motion:reduce){.live-page *{scroll-behavior:auto!important;animation:none!important;transition:none!important;}}
+
+.live-page #map {background:#dce5e5;}
+
+.today-selection-summary {margin:8px 0 0;font-size:.8125rem;color:#596459;}
+.as-header--live .lots-mobile-main {display:none;}
+/* Header controls inherit the shared menu styling, not Live's content-button radius. */
+.live-page .as-header .lots-menu-toggle {border-radius:0;background:transparent;}
