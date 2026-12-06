@@ -454,6 +454,8 @@ header{background:#fff;border-bottom:1px solid var(--line);padding:8px 24px;flex
 #source-toggle{border:1px solid var(--line)!important}
 </style>
 <link rel="stylesheet" href="../assets/header.css">
+<script src="../assets/live-catalogue.js" defer></script>
+<script src="../assets/live-store.js" defer></script>
 <script src="../assets/header.js" defer></script>
 
 
@@ -522,17 +524,16 @@ body.gate-locked{overflow:hidden}
 
 
 
-<div class="fictional-demo-banner" role="note"><strong>FICTIONAL DEMO</strong> Every auction-house name, location and sale shown on this map is invented. No affiliation with any real business is implied.</div>
 <header class="as-header as-header--map">
   <div class="as-top">
     <button aria-label="AuctionSavvy home" class="brand" onclick="goHome()" title="AuctionSavvy — back to start and reset to today's auctions" type="button">
 <h1>AuctionSavvy</h1>
 </button>
-    <div class="as-middle"><p class="as-description">A fictional map showing how personalised auction discovery could work</p><span class="snapshot-label">Fictional demo data · not connected to real auctioneers</span></div>
+    <div class="as-middle"><p class="as-description">A fictional map showing how personalised auction discovery could work</p></div>
     <nav aria-label="App pages" class="app-nav">
 <a aria-current="page" class="app-nav-link on" href="../houses/">Map</a>
 <a class="app-nav-link" href="../finds/">Lots</a>
-</nav>
+<a class="app-nav-link live-nav" href="../live/">Live<span class="live-nav-badge" hidden></span></a></nav>
   </div>
   <div class="as-bottom">
     <div class="as-page-controls"><span id="update-status">✅ Loading dates…</span><span hidden="" id="updated-badge">1 May 2026</span><span class="hright" id="hright">Loading…</span><nav aria-label="Filter auction houses by timing" id="toolbar">
@@ -1619,31 +1620,31 @@ function setUpdateStatus(msg, col) {
     const response = await fetch('dates.json?t=' + new Date().toISOString().slice(0, 10));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    
+
     if (data.houses) {
       // Update RAW_DATES with fresh data from dates.json
       Object.assign(RAW_DATES, data.houses);
-      
+
       // Apply to all houses
       allH.forEach((h, index) => {
         h.sales = data.demo
           ? rollingDemoSales(index)
           : cleanSales(RAW_DATES[h.name] || []);
       });
-      
+
       // Update UI badges (format matches the Finds app: "Friday 03 July 2026, 01:40")
       const scrapedDate = new Date(data.scraped_at || Date.now());
       const dateStr = scrapedDate.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
       const dayName = scrapedDate.toLocaleDateString('en-GB', {weekday:'long'});
       const fullDateStr = scrapedDate.toLocaleDateString('en-GB', {day:'2-digit', month:'long'});
       const timeStr = scrapedDate.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit', hour12:false});
-      
+
       document.getElementById('update-status').textContent = data.demo
         ? '● Fictional rolling demonstration schedule'
         : `✅ Successfully updated - ${dayName} ${fullDateStr}, ${timeStr}`;
       document.getElementById('updated-badge').textContent = dateStr;
       document.getElementById('up-last-updated').textContent = `Last updated: ${dateStr}`;
-      
+
       // Save to localStorage for offline use
       try {
         localStorage.setItem('pf_dates', JSON.stringify(data.houses));
@@ -1675,12 +1676,12 @@ function setUpdateStatus(msg, col) {
       document.getElementById('update-status').style.color = '#f87171';
     }
   }
-  
+
   // ── INIT (after data loads) ──────────────────────────────────────────────────
   const mapped=allH.filter(h=>h.lat).length;
   const withDates=allH.filter(h=>h.sales.length).length;
   document.getElementById('hright').textContent=`${mapped} mapped · ${withDates} with dates`;
-  
+
   allH.forEach(addMarker);
   // Default view: show the "Now" auctions (within 3 days) so the app is useful immediately
   activeChip = 'urgent';

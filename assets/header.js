@@ -3,33 +3,34 @@
   const header = document.querySelector('body > .as-header');
   if (!header) return;
   const isMap = header.classList.contains('as-header--map');
-  if (isMap || header.classList.contains('as-header--lots')) {
+  const isLive = header.classList.contains('as-header--live');
+  if (isMap || isLive || header.classList.contains('as-header--lots')) {
     const mobile = window.matchMedia('(max-width: 800px)');
     const menu = document.createElement('button');
     menu.type = 'button';
     menu.className = 'lots-menu-toggle';
     menu.textContent = 'Menu';
     menu.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-controls', isMap ? 'map-mobile-options' : 'lots-mobile-options');
+    menu.setAttribute('aria-controls', isLive ? 'live-mobile-options' : isMap ? 'map-mobile-options' : 'lots-mobile-options');
     const main = document.createElement('div');
     main.className = 'lots-mobile-main';
     const panel = document.createElement('section');
-    panel.id = isMap ? 'map-mobile-options' : 'lots-mobile-options';
+    panel.id = isLive ? 'live-mobile-options' : isMap ? 'map-mobile-options' : 'lots-mobile-options';
     panel.className = 'lots-mobile-options';
-    panel.setAttribute('aria-label', isMap ? 'Navigation and snapshot' : 'Navigation and search options');
+    panel.setAttribute('aria-label', isLive ? 'Navigation' : isMap ? 'Navigation' : 'Navigation and search options');
     panel.hidden = true;
     const heading = document.createElement('h2');
-    heading.textContent = isMap ? 'Navigation & snapshot' : 'Navigation & search options';
+    heading.textContent = isLive ? 'Navigation' : isMap ? 'Navigation' : 'Navigation & search options';
     panel.append(heading);
     header.querySelector('.as-top').append(menu);
     header.append(main, panel);
-    const placements = (isMap ? [
+    const placements = (isLive ? [['.as-utilities', panel]] : isMap ? [
       ['.as-description', main], ['.as-page-controls', main],
-      ['.as-utilities', panel], ['.snapshot-label', panel]
+      ['.as-utilities', panel]
     ] : [
       ['#searchBox', main], ['.as-page-controls', main],
       ['.as-utilities', panel], ['#featuredSearches', panel],
-      ['#refinedSearch', panel], ['.snapshot-label', panel]
+      ['#refinedSearch', panel]
     ]).map(([selector, destination]) => {
       const node = header.querySelector(selector);
       const home = document.createComment('Mobile header restore point');

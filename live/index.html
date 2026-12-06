@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuctionSavvy — My Live Lots · Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    // The Lots mini-map is desktop-only. Do not download Leaflet or map
+    // resources on phones, where the map is intentionally hidden.
+    window.auctionSavvyLeafletReady = Promise.resolve(false);
+    if (window.matchMedia('(min-width: 801px)').matches) {
+      const leafletCssReady = new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        link.onload = resolve;
+        link.onerror = reject;
+        document.head.appendChild(link);
+      });
+      const leafletScriptReady = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+      window.auctionSavvyLeafletReady = Promise.all([
+        leafletCssReady,
+        leafletScriptReady
+      ]).then(() => true);
+    }
+  </script>
+<link rel="stylesheet" href="../assets/lot-cards.css">
+<link rel="stylesheet" href="../assets/header.css">
+<link rel="stylesheet" href="../assets/live.css">
+<script src="../assets/live-catalogue.js" defer></script><script src="../assets/live-store.js" defer></script>
+<script src="../assets/header.js" defer></script><script src="../assets/live.js" defer></script>
+</head><body class="live-page">
+<!-- ── PRIVATE DEMO LOGIN GATE ─────────────────────────────────────────
+     This app is a private demonstration. It is NOT open to the public.
+     Client-side gate: password is checked as a SHA-256 hash and access
+     lasts for the browser session only. To change the password, run:
+       echo -n "NewPassword" | shasum -a 256
+     and replace GATE_HASH below (in BOTH houses/ and finds/, and in the
+     finds scraper template). -->
+<div id="demo-gate">
+  <div id="demo-gate-card">
+    <h2>AuctionSavvy</h2>
+    <p class="dg-sub">🔒 Private demonstration — not open to the public.<br>Access is by invitation only.</p>
+    <form id="demo-gate-form">
+      <input type="password" id="demo-gate-pw" placeholder="Password" autocomplete="current-password" autofocus>
+      <button type="submit">Enter demo</button>
+    </form>
+    <p class="dg-err" id="demo-gate-err"></p>
+  </div>
+</div>
+<style>
+#demo-gate{position:fixed;inset:0;z-index:99999;background:#f9fafb;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+#demo-gate-card{background:#fff;border:1px solid #ecedf0;border-radius:14px;box-shadow:0 8px 30px rgba(20,30,40,.08);padding:38px 40px;text-align:center;max-width:340px;width:90%}
+#demo-gate-card h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:#111827;margin:0 0 6px}
+#demo-gate-card .dg-sub{font-size:.8rem;color:#6b7280;line-height:1.5;margin:0 0 18px}
+#demo-gate-pw{width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:8px;font-size:.9rem;font-family:inherit;outline:none;margin-bottom:10px;box-sizing:border-box}
+#demo-gate-pw:focus{border-color:#3a5c3b}
+#demo-gate-form button{width:100%;padding:10px 14px;border:none;border-radius:20px;background:#3a5c3b;color:#fff;font-size:.85rem;font-weight:600;font-family:inherit;cursor:pointer}
+#demo-gate-form button:hover{background:#2c4a2d}
+.dg-err{font-size:.75rem;color:#b91c1c;min-height:1em;margin:10px 0 0}
+body.gate-locked{overflow:hidden}
+</style>
+<script>
+(function(){
+  var GATE_HASH='66a1a83686ae998b35ca2600ee0c620410d3975904243bae29f70ed5c6a6c547';
+  var KEY='ah_demo_ok';
+  function unlock(){var g=document.getElementById('demo-gate');if(g)g.remove();document.body.classList.remove('gate-locked');}
+  if(localStorage.getItem(KEY)===GATE_HASH){unlock();return;}
+  document.body.classList.add('gate-locked');
+  async function sha256(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+  document.getElementById('demo-gate-form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var pw=document.getElementById('demo-gate-pw').value;
+    var h=await sha256(pw);
+    if(h===GATE_HASH){localStorage.setItem(KEY,h);unlock();}
+    else{document.getElementById('demo-gate-err').textContent='Incorrect password.';document.getElementById('demo-gate-pw').value='';}
+  });
+})();
+</script>
+
+
+
+<header class="as-header as-header--live">
+ <div class="as-top">
+  <a class="brand" href="../finds/">AuctionSavvy</a>
+  <div class="as-middle"><p class="as-description">Your selected lots, in auction order.</p></div>
+  <nav class="app-nav" aria-label="App pages"><a href="../houses/">Map</a><a href="../finds/">Lots</a><a href="./" class="on live-nav" aria-current="page">Live<span class="live-nav-badge" hidden></span></a></nav>
+ </div>
+ <div class="as-bottom"><div class="as-page-controls"></div><nav id="live-menu" class="as-utilities" aria-label="Utility pages"><a href="../about.html">About</a><a href="../settings/">Edit</a><a class="private-proposal-link" href="../proposal.html">Private Proposal</a></nav></div>
+</header>
+<div id="main-layout">
+ <aside id="map-panel" aria-label="Selected auction locations"><div id="map"></div><div class="map-label">Hover or focus a lot to locate its auction</div><p id="live-map-note" hidden></p></aside>
+ <main id="cards-area">
+  <div class="live-heading"><div><p class="simulation-label">SIMULATION · FICTIONAL AUCTIONS</p><h1>My Live Lots <span id="followed-count"></span></h1></div><button id="sim-toggle" type="button">Start demo</button></div>
+  <p id="today-selection-summary" class="today-selection-summary"></p>
+  <div class="live-summary"><span id="sim-status" role="status"></span><span id="sort-status">Closest lots first</span></div>
+  <details id="demo-controls"><summary>Demo controls &amp; how it works</summary>
+   <p>Today and tomorrow are simulated sale days, independent of the catalogue’s dates. Counts use an explicit running order, including unselected and lettered lots. Auctions advance independently. No time estimates, real auction data or email reminders.</p>
+   <div class="demo-actions"><button id="example-lots" type="button">Add example selections</button><button id="sim-step" type="button">Advance demo</button><button id="sim-reset" type="button">Reset progress</button><button id="sim-disconnect" type="button">Disconnect demo</button><button id="sim-end" type="button">End today’s auctions</button></div>
+   <div id="auction-controls"></div><p>Progress pauses when this tab is hidden. Cards keep their position while you hover, touch or focus the list. Leave the list to apply pending order changes. Reduced-motion preferences are respected.</p>
+  </details>
+  <p id="storage-warning" role="status" hidden>Browser storage is unavailable. Selections will last only while this page stays open.</p>
+  <div id="live-empty" class="live-empty"><span class="empty-bell" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4M12 2V1"/></svg></span><h2>Your next lot starts with a bell</h2><p>Open a bell on Lots and choose <strong>Follow in simulated Live</strong>. Your selected lots will appear here.</p><a class="primary-link" href="../finds/">Choose lots</a><button id="empty-examples" type="button">Try example selections</button><p class="quiet">Only saved in this browser. Nothing is sent to an auctioneer.</p></div>
+  <div id="live-grid" class="masonry" aria-label="Followed lots"></div>
+  <p class="live-footnote">Fictional demo · AI-generated product images · No affiliation with any real auctioneer.</p>
+ </main>
+</div>
+</body></html>

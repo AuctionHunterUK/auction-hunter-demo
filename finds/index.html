@@ -890,6 +890,8 @@
     }
   </style>
 <link rel="stylesheet" href="../assets/header.css">
+<script src="../assets/live-catalogue.js" defer></script>
+<script src="../assets/live-store.js" defer></script>
 <script src="../assets/header.js" defer></script>
 
   <style id="fictional-demo-style">
@@ -951,7 +953,6 @@ body.gate-locked{overflow:hidden}
 </script>
 
 
-  <div class="fictional-demo-banner" role="note"><strong>FICTIONAL DEMO</strong> All auction houses, lots, estimates and dates shown here are invented. Product imagery is AI-generated. No affiliation with any real auctioneer is implied.</div>
   <header class="as-header as-header--lots">
   <div class="as-top">
     <div class="brand"><h1>AuctionSavvy</h1></div>
@@ -966,11 +967,11 @@ body.gate-locked{overflow:hidden}
 <ul><li>pine</li><li>country furniture</li><li>farmhouse</li><li>storage</li><li>tables</li><li>wardrobes</li></ul>
 <p>These categories demonstrate how a personalised catalogue can be presented.</p>
 </div>
-</div><span class="snapshot-label">Fictional demo data · AI-generated imagery</span></div>
+</div></div>
     <nav aria-label="App pages" class="app-nav">
 <a class="app-nav-link" href="../houses/">Map</a>
 <a aria-current="page" class="app-nav-link on" href="../finds/">Lots</a>
-</nav>
+<a class="app-nav-link live-nav" href="../live/">Live<span class="live-nav-badge" hidden></span></a></nav>
   </div>
   <div class="as-bottom">
     <div class="as-page-controls"><nav aria-label="Lot groups" class="jump">
@@ -1007,7 +1008,7 @@ body.gate-locked{overflow:hidden}
         <span id="wantedFilterSummaryText"></span>
         <span class="wanted-filter-summary-actions"><a href="../settings/#refined-items">Edit refined search</a><button type="button" id="clearWantedFilter">Show all</button></span>
       </div>
-      
+
     <section id="local" class="local-section">
       <h2>📍 Local auctions <span class="count">10 lots</span> <span class="progress" data-total="10"></span></h2>
       <div class="masonry">
@@ -1017,7 +1018,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Late Victorian scrubbed pine two-door wardrobe</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Buckinghamshire demo location" data-house-key="alder &amp; ash auction rooms">Alder & Ash Auction Rooms <span class="pc pc-intl">Buckinghamshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 101</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 42</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Late Victorian scrubbed pine two-door wardrobe" data-full-title="Late Victorian scrubbed pine two-door wardrobe">Details</button>
@@ -1029,7 +1030,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Georgian-style pine dresser base with three drawers</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 North Yorkshire demo location" data-house-key="northmere fine art auctions">Northmere Fine Art Auctions <span class="pc pc-intl">North Yorkshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 102</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Mon 5th Oct 2026 10am">📅 Mon 5th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 318</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Mon 5th Oct 2026 10am">📅 Mon 5th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Georgian-style pine dresser base with three drawers" data-full-title="Georgian-style pine dresser base with three drawers">Details</button>
@@ -1041,7 +1042,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Rustic antique pine farmhouse table</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Norfolk demo location" data-house-key="fenwick &amp; rowe salerooms">Fenwick & Rowe Salerooms <span class="pc pc-intl">Norfolk demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 103</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Tue 6th Oct 2026 10am">📅 Tue 6th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 76</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Tue 6th Oct 2026 10am">📅 Tue 6th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Rustic antique pine farmhouse table" data-full-title="Rustic antique pine farmhouse table">Details</button>
@@ -1053,7 +1054,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Nineteenth-century pine blanket chest</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Dorset demo location" data-house-key="harbour &amp; heath auctions">Harbour & Heath Auctions <span class="pc pc-intl">Dorset demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 104</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 205</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Nineteenth-century pine blanket chest" data-full-title="Nineteenth-century pine blanket chest">Details</button>
@@ -1065,7 +1066,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Tall narrow pine housekeeper&#x27;s cupboard</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Lancashire demo location" data-house-key="calder vale auction rooms">Calder Vale Auction Rooms <span class="pc pc-intl">Lancashire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 105</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Thu 8th Oct 2026 10am">📅 Thu 8th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 12</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Thu 8th Oct 2026 10am">📅 Thu 8th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Tall narrow pine housekeeper&#x27;s cupboard" data-full-title="Tall narrow pine housekeeper&#x27;s cupboard">Details</button>
@@ -1077,7 +1078,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Pair of antique pine bedside cupboards</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Edinburgh demo location" data-house-key="thistle &amp; oak auctioneers">Thistle & Oak Auctioneers <span class="pc pc-intl">Edinburgh demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 106</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Fri 9th Oct 2026 10am">📅 Fri 9th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 510</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Fri 9th Oct 2026 10am">📅 Fri 9th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Pair of antique pine bedside cupboards" data-full-title="Pair of antique pine bedside cupboards">Details</button>
@@ -1089,7 +1090,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Late Victorian scrubbed pine two-door wardrobe — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Cardiff demo location" data-house-key="cambrian house auctions">Cambrian House Auctions <span class="pc pc-intl">Cardiff demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 107</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 10th Oct 2026 10am">📅 Sat 10th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 134</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 10th Oct 2026 10am">📅 Sat 10th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Late Victorian scrubbed pine two-door wardrobe — country-house proportions" data-full-title="Late Victorian scrubbed pine two-door wardrobe — country-house proportions">Details</button>
@@ -1101,7 +1102,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Georgian-style pine dresser base with three drawers — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Belfast demo location" data-house-key="lagan &amp; linen auction rooms">Lagan & Linen Auction Rooms <span class="pc pc-intl">Belfast demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 108</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 68</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Georgian-style pine dresser base with three drawers — country-house proportions" data-full-title="Georgian-style pine dresser base with three drawers — country-house proportions">Details</button>
@@ -1113,7 +1114,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Rustic antique pine farmhouse table — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Wiltshire demo location" data-house-key="wessex house auctions">Wessex House Auctions <span class="pc pc-intl">Wiltshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 109</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Mon 12th Oct 2026 10am">📅 Mon 12th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 247</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Mon 12th Oct 2026 10am">📅 Mon 12th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Rustic antique pine farmhouse table — country-house proportions" data-full-title="Rustic antique pine farmhouse table — country-house proportions">Details</button>
@@ -1125,13 +1126,13 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Nineteenth-century pine blanket chest — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Nottinghamshire demo location" data-house-key="merefield &amp; co">Merefield & Co. <span class="pc pc-intl">Nottinghamshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 110</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Tue 13th Oct 2026 10am">📅 Tue 13th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 903</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Tue 13th Oct 2026 10am">📅 Tue 13th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Nineteenth-century pine blanket chest — country-house proportions" data-full-title="Nineteenth-century pine blanket chest — country-house proportions">Details</button>
     </div></div>
     </section>
-      
+
     <section hidden id="today" class="today-section">
       <h2>🔥 UK-Wide · selling today (Sat 3rd Oct 2026) <span class="count">3 lots</span> <span class="progress" data-total="3"></span></h2>
       <div class="masonry">
@@ -1141,7 +1142,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Late Victorian scrubbed pine two-door wardrobe — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Devon demo location" data-house-key="westmoor antiques auctions">Westmoor Antiques Auctions <span class="pc pc-intl">Devon demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 113</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 154</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Late Victorian scrubbed pine two-door wardrobe — restored condition" data-full-title="Late Victorian scrubbed pine two-door wardrobe — restored condition">Details</button>
@@ -1153,7 +1154,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Late Victorian scrubbed pine two-door wardrobe — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Buckinghamshire demo location" data-house-key="alder &amp; ash auction rooms">Alder & Ash Auction Rooms <span class="pc pc-intl">Buckinghamshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 119</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 49</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Late Victorian scrubbed pine two-door wardrobe — original character" data-full-title="Late Victorian scrubbed pine two-door wardrobe — original character">Details</button>
@@ -1165,13 +1166,13 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Late Victorian scrubbed pine two-door wardrobe — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Cardiff demo location" data-house-key="cambrian house auctions">Cambrian House Auctions <span class="pc pc-intl">Cardiff demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 125</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 141</span><span class="estimate">Est £320–£480</span><span class="saledate" data-tip="📅 Sat 3rd Oct 2026 10am">📅 Sat 3rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Late Victorian scrubbed pine two-door wardrobe — warm waxed finish" data-full-title="Late Victorian scrubbed pine two-door wardrobe — warm waxed finish">Details</button>
     </div></div>
     </section>
-      
+
     <section hidden id="uk-wide" class="later-section">
       <h2>🇬🇧 UK-Wide · later <span class="count">17 lots</span> <span class="progress" data-total="17"></span></h2>
       <div class="masonry">
@@ -1181,7 +1182,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Tall narrow pine housekeeper&#x27;s cupboard — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Warwickshire demo location" data-house-key="crown &amp; county salerooms">Crown & County Salerooms <span class="pc pc-intl">Warwickshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 111</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Wed 14th Oct 2026 10am">📅 Wed 14th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 26</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Wed 14th Oct 2026 10am">📅 Wed 14th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Tall narrow pine housekeeper&#x27;s cupboard — country-house proportions" data-full-title="Tall narrow pine housekeeper&#x27;s cupboard — country-house proportions">Details</button>
@@ -1193,7 +1194,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Pair of antique pine bedside cupboards — country-house proportions</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Essex demo location" data-house-key="redbridge auction gallery">Redbridge Auction Gallery <span class="pc pc-intl">Essex demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 112</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Thu 15th Oct 2026 10am">📅 Thu 15th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 405</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Thu 15th Oct 2026 10am">📅 Thu 15th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Pair of antique pine bedside cupboards — country-house proportions" data-full-title="Pair of antique pine bedside cupboards — country-house proportions">Details</button>
@@ -1205,7 +1206,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Georgian-style pine dresser base with three drawers — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Newcastle demo location" data-house-key="tyne &amp; fell auction rooms">Tyne & Fell Auction Rooms <span class="pc pc-intl">Newcastle demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 114</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Sat 17th Oct 2026 10am">📅 Sat 17th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 87</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Sat 17th Oct 2026 10am">📅 Sat 17th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Georgian-style pine dresser base with three drawers — restored condition" data-full-title="Georgian-style pine dresser base with three drawers — restored condition">Details</button>
@@ -1217,7 +1218,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Rustic antique pine farmhouse table — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Shropshire demo location" data-house-key="severn valley salerooms">Severn Valley Salerooms <span class="pc pc-intl">Shropshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 115</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sun 18th Oct 2026 10am">📅 Sun 18th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 623</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sun 18th Oct 2026 10am">📅 Sun 18th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Rustic antique pine farmhouse table — restored condition" data-full-title="Rustic antique pine farmhouse table — restored condition">Details</button>
@@ -1229,7 +1230,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Nineteenth-century pine blanket chest — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Kent demo location" data-house-key="orchard gate auctions">Orchard Gate Auctions <span class="pc pc-intl">Kent demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 116</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Mon 19th Oct 2026 10am">📅 Mon 19th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 58</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Mon 19th Oct 2026 10am">📅 Mon 19th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Nineteenth-century pine blanket chest — restored condition" data-full-title="Nineteenth-century pine blanket chest — restored condition">Details</button>
@@ -1241,7 +1242,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Tall narrow pine housekeeper&#x27;s cupboard — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Cambridgeshire demo location" data-house-key="silver birch auction house">Silver Birch Auction House <span class="pc pc-intl">Cambridgeshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 117</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Tue 20th Oct 2026 10am">📅 Tue 20th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 182</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Tue 20th Oct 2026 10am">📅 Tue 20th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Tall narrow pine housekeeper&#x27;s cupboard — restored condition" data-full-title="Tall narrow pine housekeeper&#x27;s cupboard — restored condition">Details</button>
@@ -1253,7 +1254,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Pair of antique pine bedside cupboards — restored condition</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Glasgow demo location" data-house-key="clyde &amp; heather auctions">Clyde & Heather Auctions <span class="pc pc-intl">Glasgow demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 118</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Wed 21st Oct 2026 10am">📅 Wed 21st Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 336</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Wed 21st Oct 2026 10am">📅 Wed 21st Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Pair of antique pine bedside cupboards — restored condition" data-full-title="Pair of antique pine bedside cupboards — restored condition">Details</button>
@@ -1265,7 +1266,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Georgian-style pine dresser base with three drawers — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 North Yorkshire demo location" data-house-key="northmere fine art auctions">Northmere Fine Art Auctions <span class="pc pc-intl">North Yorkshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 120</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Fri 23rd Oct 2026 10am">📅 Fri 23rd Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 325</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Fri 23rd Oct 2026 10am">📅 Fri 23rd Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Georgian-style pine dresser base with three drawers — original character" data-full-title="Georgian-style pine dresser base with three drawers — original character">Details</button>
@@ -1277,7 +1278,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Rustic antique pine farmhouse table — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Norfolk demo location" data-house-key="fenwick &amp; rowe salerooms">Fenwick & Rowe Salerooms <span class="pc pc-intl">Norfolk demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 121</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sun 4th Oct 2026 10am">📅 Sun 4th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 83</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sun 4th Oct 2026 10am">📅 Sun 4th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Rustic antique pine farmhouse table — original character" data-full-title="Rustic antique pine farmhouse table — original character">Details</button>
@@ -1289,7 +1290,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Nineteenth-century pine blanket chest — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Dorset demo location" data-house-key="harbour &amp; heath auctions">Harbour & Heath Auctions <span class="pc pc-intl">Dorset demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 122</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Mon 5th Oct 2026 10am">📅 Mon 5th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 212</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Mon 5th Oct 2026 10am">📅 Mon 5th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Nineteenth-century pine blanket chest — original character" data-full-title="Nineteenth-century pine blanket chest — original character">Details</button>
@@ -1301,7 +1302,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Tall narrow pine housekeeper&#x27;s cupboard — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Lancashire demo location" data-house-key="calder vale auction rooms">Calder Vale Auction Rooms <span class="pc pc-intl">Lancashire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 123</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Tue 6th Oct 2026 10am">📅 Tue 6th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 19</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Tue 6th Oct 2026 10am">📅 Tue 6th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Tall narrow pine housekeeper&#x27;s cupboard — original character" data-full-title="Tall narrow pine housekeeper&#x27;s cupboard — original character">Details</button>
@@ -1313,7 +1314,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Pair of antique pine bedside cupboards — original character</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Edinburgh demo location" data-house-key="thistle &amp; oak auctioneers">Thistle & Oak Auctioneers <span class="pc pc-intl">Edinburgh demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 124</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Wed 7th Oct 2026 10am">📅 Wed 7th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 517</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Wed 7th Oct 2026 10am">📅 Wed 7th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Pair of antique pine bedside cupboards — original character" data-full-title="Pair of antique pine bedside cupboards — original character">Details</button>
@@ -1325,7 +1326,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Georgian-style pine dresser base with three drawers — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Belfast demo location" data-house-key="lagan &amp; linen auction rooms">Lagan & Linen Auction Rooms <span class="pc pc-intl">Belfast demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 126</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Fri 9th Oct 2026 10am">📅 Fri 9th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 75</span><span class="estimate">Est £240–£360</span><span class="saledate" data-tip="📅 Fri 9th Oct 2026 10am">📅 Fri 9th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Georgian-style pine dresser base with three drawers — warm waxed finish" data-full-title="Georgian-style pine dresser base with three drawers — warm waxed finish">Details</button>
@@ -1337,7 +1338,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Rustic antique pine farmhouse table — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Wiltshire demo location" data-house-key="wessex house auctions">Wessex House Auctions <span class="pc pc-intl">Wiltshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 127</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sat 10th Oct 2026 10am">📅 Sat 10th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 254</span><span class="estimate">Est £280–£420</span><span class="saledate" data-tip="📅 Sat 10th Oct 2026 10am">📅 Sat 10th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Rustic antique pine farmhouse table — warm waxed finish" data-full-title="Rustic antique pine farmhouse table — warm waxed finish">Details</button>
@@ -1349,7 +1350,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Nineteenth-century pine blanket chest — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Nottinghamshire demo location" data-house-key="merefield &amp; co">Merefield & Co. <span class="pc pc-intl">Nottinghamshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 128</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Sun 11th Oct 2026 10am">📅 Sun 11th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 910</span><span class="estimate">Est £160–£240</span><span class="saledate" data-tip="📅 Sun 11th Oct 2026 10am">📅 Sun 11th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Nineteenth-century pine blanket chest — warm waxed finish" data-full-title="Nineteenth-century pine blanket chest — warm waxed finish">Details</button>
@@ -1361,7 +1362,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Tall narrow pine housekeeper&#x27;s cupboard — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Warwickshire demo location" data-house-key="crown &amp; county salerooms">Crown & County Salerooms <span class="pc pc-intl">Warwickshire demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 129</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Mon 12th Oct 2026 10am">📅 Mon 12th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 33</span><span class="estimate">Est £260–£380</span><span class="saledate" data-tip="📅 Mon 12th Oct 2026 10am">📅 Mon 12th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Tall narrow pine housekeeper&#x27;s cupboard — warm waxed finish" data-full-title="Tall narrow pine housekeeper&#x27;s cupboard — warm waxed finish">Details</button>
@@ -1373,7 +1374,7 @@ body.gate-locked{overflow:hidden}
         <div class="card-body">
           <p class="title"><span class="lot-title-text">Pair of antique pine bedside cupboards — warm waxed finish</span></p>
           <p class="house-line"><span class="house" data-tip="🌍 Essex demo location" data-house-key="redbridge auction gallery">Redbridge Auction Gallery <span class="pc pc-intl">Essex demo location</span></span></p>
-          <div class="meta"><span class="lot-number">Lot 130</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Tue 13th Oct 2026 10am">📅 Tue 13th Oct 2026</span></div>
+          <div class="meta"><span class="lot-number">Lot 412</span><span class="estimate">Est £180–£260</span><span class="saledate" data-tip="📅 Tue 13th Oct 2026 10am">📅 Tue 13th Oct 2026</span></div>
         </div>
       </a>
       <button type="button" class="lot-preview-trigger" aria-controls="lot-preview-popup" aria-expanded="false" aria-label="Show planned lot preview for: Pair of antique pine bedside cupboards — warm waxed finish" data-full-title="Pair of antique pine bedside cupboards — warm waxed finish">Details</button>
@@ -1747,6 +1748,10 @@ const HOUSE_POPUP_DATA = {"alder & ash auction rooms": {"name": "Alder & Ash Auc
         trigger.addEventListener('blur', hidePreview);
       });
 
+      popup.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { const trigger = activeTrigger; hidePopup(); trigger?.focus({ preventScroll: true }); hidePopup(); }
+      });
+
       document.addEventListener('pointerdown', event => {
         if (!popup.classList.contains('visible')) return;
         if (event.target === activeTrigger || popup.contains(event.target)) return;
@@ -1821,6 +1826,19 @@ const HOUSE_POPUP_DATA = {"alder & ash auction rooms": {"name": "Alder & Ash Auc
           'The email could include the official demo catalogue lot link, with a future option for a second reminder shortly before the auction begins. Live lot-position alerts would require real-time demo catalogue integration.'
         );
         appendText('lot-reminder-popup-note', 'Demonstration only — no reminder has been created.');
+        const liveId = trigger.closest('.card-shell').querySelector('.card').getAttribute('href').split('#')[1];
+        const follow = document.createElement('button');
+        follow.type = 'button'; follow.className = 'live-follow-action';
+        const updateFollow = () => {
+          const selected = window.ASLive?.read().selected.includes(liveId);
+          follow.textContent = selected ? 'Remove from simulated Live' : 'Follow in simulated Live';
+          follow.setAttribute('aria-pressed', String(!!selected));
+        };
+        updateFollow();
+        follow.addEventListener('click', () => { window.ASLive.toggle(liveId); updateFollow(); });
+        popup.appendChild(follow);
+        appendText('lot-reminder-popup-note', 'Live selections are saved in this browser. Simulation only; no email is sent.');
+
         popup.style.visibility = 'hidden';
         popup.classList.add('visible');
         popup.setAttribute('aria-hidden', 'false');
@@ -1856,22 +1874,26 @@ const HOUSE_POPUP_DATA = {"alder & ash auction rooms": {"name": "Alder & Ash Auc
           });
           button.addEventListener('mouseleave', () => {
             clearTimeout(showTimer);
-            if (!pinnedOpen) hidePopup();
+            if (!pinnedOpen) setTimeout(() => { if (!popup.matches(':hover') && !popup.contains(document.activeElement)) hidePopup(); }, 180);
           });
           button.addEventListener('focus', () => showPopup(button));
           button.addEventListener('blur', () => {
-            if (!pinnedOpen) hidePopup();
+            if (!pinnedOpen) setTimeout(() => { if (!popup.matches(':hover') && !popup.contains(document.activeElement)) hidePopup(); }, 180);
           });
         }
         button.addEventListener('click', event => {
           event.preventDefault();
           event.stopPropagation();
           if (activeTrigger === button && pinnedOpen) hidePopup();
-          else showPopup(button, true);
+          else { showPopup(button, true); popup.querySelector('.live-follow-action')?.focus({ preventScroll: true }); }
         });
         button.addEventListener('keydown', event => {
           if (event.key === 'Escape') hidePopup();
         });
+      });
+
+      popup.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { const trigger = activeTrigger; hidePopup(); trigger?.focus({ preventScroll: true }); hidePopup(); }
       });
 
       document.addEventListener('pointerdown', event => {
@@ -2115,6 +2137,9 @@ const HOUSE_POPUP_DATA = {"alder & ash auction rooms": {"name": "Alder & Ash Auc
       if (event.key === WANTED_STORAGE_KEY) applyLotFilters();
     });
     applyLotFilters();
+    const requestedLot = new URLSearchParams(location.search).get('lot');
+    const requestedCard = requestedLot && [...document.querySelectorAll('.card')].find(c => c.getAttribute('href') === '#' + requestedLot);
+    if (requestedCard) { selectGroup(requestedCard.closest('section').id); requestedCard.setAttribute('tabindex', '0'); requestAnimationFrame(() => requestedCard.focus()); }
 
     // ── DESKTOP-ONLY MINI-MAP ──
     window.auctionSavvyLeafletReady.then((leafletLoaded) => {
