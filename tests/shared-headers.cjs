@@ -5,7 +5,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || u
 const views=['houses/index.html','finds/index.html','about.html','settings/index.html','proposal.html#overview','proposal.html#proposal'];
 for(const scenario of [{w:1571,h:1000},{w:1280,h:900},{w:390,h:844},{w:320,h:740},{w:786,h:500},{w:786,h:700,textZoom:true}]){
 const context=await browser.newContext({viewport:{width:scenario.w,height:scenario.h}});
-await context.addInitScript(()=>localStorage.setItem('ah_demo_ok','3b39de0bbf51af9461938056432a535491f2659be786b4b6cd68c828407a1b26'));
+await context.addInitScript(()=>localStorage.setItem('ah_demo_ok','424dd9fb91955320afae7a372a6232ca2d5b332aaf844a4551507cc8107b8ebf'));
 const page=await context.newPage();await page.route('http://shared.test/**',r=>{
  const file=path.join(__dirname,'..',decodeURIComponent(new URL(r.request().url()).pathname));
  if(fs.existsSync(file)&&fs.statSync(file).isFile())return r.fulfill({path:file}); return r.abort();

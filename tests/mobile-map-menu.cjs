@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 (async()=>{
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true});
-const page=await browser.newPage();await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','3b39de0bbf51af9461938056432a535491f2659be786b4b6cd68c828407a1b26'));
+const page=await browser.newPage();await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','424dd9fb91955320afae7a372a6232ca2d5b332aaf844a4551507cc8107b8ebf'));
 await page.route('http://menu.test/**',r=>{const f=path.join(__dirname,'..',new URL(r.request().url()).pathname);return fs.existsSync(f)&&fs.statSync(f).isFile()?r.fulfill({path:f}):r.abort()});
 for(const width of [320,390,800,1571]){
  await page.setViewportSize({width,height:844});await page.goto('http://menu.test/finds/index.html',{waitUntil:'networkidle'});await page.evaluate(()=>document.fonts.ready);

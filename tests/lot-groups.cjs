@@ -14,7 +14,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
   }
   return route.abort();
  });
- await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','3b39de0bbf51af9461938056432a535491f2659be786b4b6cd68c828407a1b26'));
+ await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','424dd9fb91955320afae7a372a6232ca2d5b332aaf844a4551507cc8107b8ebf'));
  await page.goto('http://tabs.test/finds/index.html'); await page.waitForTimeout(600);
  const imageGroups=await page.evaluate(()=>Object.fromEntries([...document.querySelectorAll('#cards-area section')].map(s=>[s.id,[...s.querySelectorAll('img')].map(i=>new URL(i.dataset.src||i.getAttribute('src'),location.href).pathname)])));
  const visible=()=>page.locator('#cards-area section:visible').evaluateAll(ss=>ss.map(s=>s.id));

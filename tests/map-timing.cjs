@@ -5,7 +5,7 @@ const path=require('path'),fs=require('fs'),assert=require('assert/strict');
  for(const width of [1571,390,320]){
   const page=await browser.newPage({viewport:{width,height:844}});
   await page.clock.install({time:new Date('2026-09-21T12:00:00Z')});
-  await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','3b39de0bbf51af9461938056432a535491f2659be786b4b6cd68c828407a1b26'));
+  await page.addInitScript(()=>localStorage.setItem('ah_demo_ok','424dd9fb91955320afae7a372a6232ca2d5b332aaf844a4551507cc8107b8ebf'));
   await page.route('http://map.test/**',r=>{
    const file=path.join(__dirname,'..',new URL(r.request().url()).pathname);
    return fs.existsSync(file)&&fs.statSync(file).isFile()?r.fulfill({path:file}):r.abort();
